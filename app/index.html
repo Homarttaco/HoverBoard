@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; font-src file:; img-src file: data: blob: https:; media-src file: blob: https:; frame-src https://www.youtube.com https://player.vimeo.com; connect-src file:">
+<title>Hoverboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button id="boardBtn" aria-haspopup="menu" aria-expanded="false"><span id="boardName">Board</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+  <nav aria-label="Add">
+    <button id="addFiles" title="Add videos, pictures or music (Ctrl+O)" data-ic="add"><span>Add files</span></button>
+    <button id="addNote" title="Add a note (T)" data-ic="note"><span>Note</span></button>
+    <button id="webBtn" title="Letterboxd, YouTube, Spotify, Deezer, Hardcover, Goodreads or any website (Ctrl+L)" aria-pressed="false" data-ic="web"><span>Films and web</span></button>
+    <button id="listBtn" title="Turn a text list of titles into cards" aria-pressed="false" data-ic="list"><span>List</span></button>
+    <button id="tempBtn" title="Ready-made journal pages" aria-pressed="false" data-ic="template"><span>Templates</span></button>
+    <button id="arrangeBtn" title="Sort by type, your rating or release date, or show one type" aria-haspopup="menu" data-ic="arrange"><span>Arrange</span></button>
+    <button id="stickBtn" title="Drag stickers onto the board" aria-pressed="false" data-ic="sticker"><span>Stickers</span></button>
+    <button id="bgBtn" title="Journals, blueprint and other backgrounds" aria-haspopup="menu" data-ic="back"><span>Background</span></button>
+    <button id="photoBtn" title="Make a photo of your journal in a real notebook" aria-pressed="false" data-ic="photo"><span>Photo</span></button>
+  </nav>
+  <div class="spring"></div>
+  <button id="pinBtn" title="Keep Hoverboard above other windows" aria-pressed="false" data-ic="pin"><span>Stay on top</span></button>
+  <button id="fitBtn" title="Show the whole board (F)" data-ic="fit"><span id="zoomLabel">100%</span></button>
+  <button id="helpBtn" title="Shortcuts" aria-label="Shortcuts" data-ic="help"></button>
+</header>
+
+<main>
+  <section id="view" tabindex="-1" aria-label="Board">
+    <div id="world"></div>
+    <div id="marquee" hidden></div>
+    <div id="empty" hidden>
+      <h1>Drop your references here</h1>
+      <p>Videos, pictures and music from a folder, pictures and links from your browser. Videos and songs play when you hover them.</p>
+      <p>Paste a link from Letterboxd, YouTube, Spotify or Deezer to get a card, or search for one with Films and web.</p>
+    </div>
+    <div id="dot" title="Drag to connect" hidden></div>
+    <div id="tools" role="toolbar" aria-label="Selection" hidden></div>
+    <div id="toast" role="status" hidden></div>
+  </section>
+  <aside id="tray" hidden aria-label="Stickers">
+    <header><input id="trayFind" type="search" spellcheck="false" placeholder="Search stickers" aria-label="Search stickers"><button id="trayClose" title="Close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></header>
+    <div id="packs" role="group" aria-label="Sticker packs"></div>
+    <div id="trayGrid"></div>
+  </aside>
+  <aside id="temps" hidden aria-label="Page templates"></aside>
+  <aside id="list" hidden aria-label="Cards from a text list"></aside>
+  <section id="photo" hidden aria-label="Photo"></section>
+  <aside id="panel" hidden aria-label="Films and web">
+    <div id="grip"></div>
+    <form id="goForm">
+      <button type="button" id="back" title="Back" aria-label="Back"><svg viewBox="0 0 12 12"><path d="M8 1L3 6l5 5"/></svg></button>
+      <button type="button" id="fwd" title="Forward" aria-label="Forward"><svg viewBox="0 0 12 12"><path d="M4 1l5 5-5 5"/></svg></button>
+      <input id="go" spellcheck="false" placeholder="Film title or web address" aria-label="Film title or web address">
+      <button type="button" id="closePanel" title="Close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    </form>
+    <div id="sites" role="group" aria-label="Sites"></div>
+    <div id="siteWrap"></div>
+    <footer><button id="addPage">Add this page to board</button><span>Sign in on a site once and you stay signed in here.</span></footer>
+  </aside>
+</main>
+
+<div id="menu" role="menu" hidden></div>
+<dialog id="help">
+  <h2>Shortcuts</h2>
+  <dl>
+    <dt>Move around</dt><dd>Middle or right mouse drag, or Space and drag</dd>
+    <dt>Zoom</dt><dd>Mouse wheel</dd>
+    <dt>Frame selection, or everything</dt><dd>F</dd>
+    <dt>New note</dt><dd>T, or double-click empty space</dd>
+    <dt>Fill a dashed spot on a template</dt><dd>Drop a card or picture on it, or double-click it to choose a file</dd>
+    <dt>Edit a note</dt><dd>Double-click it</dd>
+    <dt>Zoom in on a clip or picture</dt><dd>Double-click it, Esc to go back</dd>
+    <dt>Keep a card without internet</dt><dd>Select it, then Make picture</dd>
+    <dt>Add from the side panel</dt><dd>Drag a poster, video or cover, or right-click it</dd>
+    <dt>Rate a film, song, video or book</dt><dd>Hover it and click the stars, or select it and press 0 to 5</dd>
+    <dt>Connect items</dt><dd>Hover one and drag its blue dot to another. Let go on empty space for a new note</dd>
+    <dt>Turn a sticker</dt><dd>Drag its round handle. Hold Shift for even steps</dd>
+    <dt>Turn a music file into a Deezer or Spotify card</dt><dd>Drop it on the board</dd>
+    <dt>Turn the journal's pages</dt><dd>Page Down and Page Up</dd>
+    <dt>Move the picture in Photo</dt><dd>Drag it, and use the mouse wheel to come closer</dd>
+    <dt>Group the selection, or take it apart</dt><dd>Ctrl+G, Ctrl+Shift+G</dd>
+    <dt>Pick one item inside a group</dt><dd>Alt and click it</dd>
+    <dt>Tidy up selection into rows</dt><dd>Ctrl+Shift+T</dd>
+    <dt>Duplicate</dt><dd>Ctrl+D</dd>
+    <dt>Bring to front, send to back</dt><dd>] and [</dd>
+    <dt>Undo, redo</dt><dd>Ctrl+Z, Ctrl+Y</dd>
+    <dt>Delete</dt><dd>Del</dd>
+  </dl>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="parse.js"></script>
+<script src="stickers/index.js"></script>
+<script src="extras.js"></script>
+<script src="ui.js"></script>
+<script src="arrange.js"></script>
+<script src="group.js"></script>
+<script src="keep.js"></script>
+<script src="list.js"></script>
+<script src="song.js"></script>
+<script src="templates.js"></script>
+<script src="board.js"></script>
+<script src="photo.js"></script>
+</body>
+</html>

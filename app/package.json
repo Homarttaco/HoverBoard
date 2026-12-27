@@ -1,0 +1,8 @@
+{
+  "name": "hoverboard",
+  "productName": "Hoverboard",
+  "version": "1.12.0",
+  "description": "A reference board that plays on hover",
+  "main": "main.js",
+  "desktopName": "hoverboard.desktop"
+}
