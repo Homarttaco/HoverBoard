@@ -1,0 +1,1 @@
+npx esbuild hero_blank.js --bundle --format=iife --outfile=bundle_blank.js --log-level=error && xvfb-run -a ../../node_modules/.bin/electron --no-sandbox shoot_blank.js $1 $2 $3 2>&1 | grep -v "agent-proxy\|ERROR:\|gpu\|dbus"

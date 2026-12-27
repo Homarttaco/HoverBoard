@@ -1,0 +1,12 @@
+const {_electron}=require('playwright-core');const path=require('path'),fs=require('fs');const home='/tmp/hb9';fs.rmSync(home,{recursive:true,force:true});const T=f=>path.join(__dirname,f);const B=home+'/Old board';fs.mkdirSync(B+'/assets',{recursive:true});
+fs.copyFileSync(T('s2.png'),B+'/assets/pasted-abc123.jpg');const ID='2vWE6Btt6Kwc8yRkr6g4Qg';
+fs.writeFileSync(B+'/board.json',JSON.stringify({items:[{id:'a',type:'link',url:'https://open.spotify.com/album/'+ID,host:'open.spotify.com',title:'Song',music:'Spotify',by:'Album',clip:'sp:album:'+ID,sound:true,image:'assets/pasted-abc123.jpg',x:0,y:0,w:300,fmt:2}],view:{x:300,y:200,z:1}}));
+const ok=(n,v,x='')=>console.log(v?'ok  ':'FAIL',n,typeof x=='string'?x:JSON.stringify(x));
+(async()=>{const a=await _electron.launch({executablePath:require('electron'),args:['--no-sandbox',path.join(__dirname,'../app')],env:{...process.env,HOVERBOARD_HOME:home}});
+await a.evaluate(async({session,app},dir)=>{await app.whenReady();const fs=process.getBuiltinModule('fs');session.fromPartition('persist:web').protocol.handle('https',q=>{const u=new URL(q.url);
+ if(u.host.includes('spotifycdn'))return new Response(fs.readFileSync(dir+'/warm.jpg'),{headers:{'content-type':'image/jpeg'}});
+ if(u.pathname=='/oembed')return new Response(JSON.stringify({title:'The song',thumbnail_url:'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ff'}),{headers:{'content-type':'application/json'}});
+ return new Response(u.pathname.startsWith('/embed/')?'<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"state":{"data":{"entity":{"artists":[{"name":"Sample Singer"}],"isExplicit":true}}}}}}</script>':'<title>shell</title>',{headers:{'content-type':'text/html'}})})},path.join(__dirname,'samples'));
+const p=await a.firstWindow();p.on('pageerror',e=>console.log('ERR',e.message));await p.waitForFunction(()=>typeof board!=='undefined'&&board);await p.evaluate(()=>openBoard(board));await p.waitForTimeout(2500);
+const i=await p.evaluate(()=>items[0]);ok('old card repaired by itself',!/pasted/.test(i.image)&&i.image&&i.by=='Sample Singer'&&i.w==300,i);
+await p.evaluate(()=>addLink('https://open.spotify.com/track/2vWE6Btt6Kwc8yRkr6g4Qg',{x:340,y:0}));await p.evaluate(()=>select([]));await p.waitForTimeout(400);await p.screenshot({path:T('f1.png')});await a.close();process.exit()})().catch(e=>{console.log(e);process.exit(1)});
